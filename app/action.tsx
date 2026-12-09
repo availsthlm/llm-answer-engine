@@ -8,7 +8,20 @@ import "server-only";
 // 1.5 Configuration file for inference model, embeddings model, and other parameters
 import { ChatCompletionMessageParam } from "openai/resources/chat/completions.mjs";
 import { config } from "./config";
-import { StreamMessage } from "./page";
+
+interface StreamMessage {
+  articleResults?: any;
+  searchResults?: any;
+  userMessage?: string;
+  llmResponse?: string | null;
+  llmResponseEnd?: boolean;
+  summary?: string | null;
+  images?: any;
+  cover?: any;
+  videos?: any;
+  followUp?: any;
+  status?: "done" | "searching" | "answering";
+}
 // 2. Determine which embeddings mode and which inference model to use based on the config.tsx. Currently suppport for OpenAI, Groq and partial support for Ollama embeddings and inference
 let openai: OpenAI;
 

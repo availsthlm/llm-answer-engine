@@ -7,7 +7,6 @@ import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 
 import { Providers } from "@/components/providers";
-import { AI } from "./action";
 
 const meta = {
   title: "CHEF GPT",
@@ -54,18 +53,16 @@ export default function RootLayout({
         className={`font-sans antialiased ${GeistSans.variable} ${GeistMono.variable}`}
       >
         <Toaster />
-        <AI>
-          <Providers
-            attribute="class"
-            defaultTheme="light"
-            enableSystem={false}
-            disableTransitionOnChange
-          >
-            <div className="flex flex-col min-h-screen">
-              <main className="flex flex-col flex-1 px-4">{children}</main>
-            </div>
-          </Providers>
-        </AI>
+        <Providers
+          attribute="class"
+          defaultTheme="light"
+          enableSystem={false}
+          disableTransitionOnChange
+        >
+          <div className="flex flex-col min-h-screen">
+            <main className="flex flex-col flex-1 px-4">{children}</main>
+          </div>
+        </Providers>
         <Analytics />
       </body>
     </html>

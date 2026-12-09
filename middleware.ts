@@ -1,25 +1,7 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
-export function middleware(request: NextRequest) {
-  //console.log("[middleware]request", request.headers);
-  const referer = request.headers.get("referer");
-  //console.log("[middleware]referer", referer);
-
-  // Check if the request is coming from chef.se, localhost, or availsthlm.se
-  const allowedReferers = [
-    "chef.se",
-    "127.0.0.1",
-    "availsthlm.se",
-    "localhost",
-    "chef-x.vercel.app",
-  ];
-  const isAllowed = allowedReferers.some((domain) => referer?.includes(domain));
-
-  if (!isAllowed) {
-    return new NextResponse("Access denied", { status: 403 });
-  }
-
+export function middleware(_request: NextRequest) {
   const response = NextResponse.next();
 
   // Add Content-Security-Policy header to only allow embedding from specified domains
